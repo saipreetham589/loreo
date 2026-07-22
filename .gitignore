@@ -1,0 +1,32 @@
+# ── Secrets: never committed, no exceptions ─────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+sites.yaml          # real tenant config may hold keys — commit sites.example.yaml only
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# Node
+node_modules/
+.npm/
+
+# Local data
+*.db
+pgdata/
+ollama/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: loreo
+      POSTGRES_PASSWORD: loreo
+      POSTGRES_DB: loreo
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+
+  # Optional: fully-local LLM. Start with: docker compose --profile local up -d
+  ollama:
+    image: ollama/ollama
+    profiles: ["local"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./ollama:/root/.ollama

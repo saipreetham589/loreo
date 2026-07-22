@@ -1,0 +1,22 @@
+[project]
+name = "loreo"
+version = "0.0.1"
+description = "Open-source embeddable site assistant with a persona and verifiable citations"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "psycopg[binary]",
+    "pgvector",
+    "httpx",
+    "beautifulsoup4",
+    "litellm",
+    "cryptography",
+    "numpy",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+local = ["sentence-transformers"]
+dev = ["pytest", "pytest-asyncio", "ruff"]
