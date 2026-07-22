@@ -5,10 +5,11 @@
 > exact-sentence citations highlighted on your own pages. Self-host it, run
 > open-source models, or bring your own keys.
 
-Every site has lore: what you do, who you are, the stories buried three clicks deep.
-Loreo puts a character in the corner of your site who knows all of it — and never
-just says "trust me." Every answer quotes the exact sentence it came from, linked
-and highlighted on your own page.
+Every site has lore: what you do, who you are, the answers buried three clicks deep.
+Loreo turns any text-heavy website into a queryable one — docs, blogs, universities,
+newsrooms, nonprofits, museums, product sites — with a character in the corner who
+knows all of it and never just says "trust me." Every answer quotes the exact
+sentence it came from, linked and highlighted on your own page.
 
 **Status: early development.** Follow along — the roadmap is in the issues.
 
@@ -18,11 +19,12 @@ and highlighted on your own page.
 
 ```html
 <!-- One line on any site: WordPress, Next.js, plain HTML -->
-<script src="https://your-host/embed.js" data-site="my-museum" async></script>
+<script src="https://your-host/embed.js" data-site="my-site" async></script>
 ```
 
 - 🪷 **A mascot, not a gray robot** — each site configures its own persona: name, avatar,
-  greeting, tone. A museum's founder, a school's mascot, your brand character.
+  greeting, tone. A docs site's guide, a newsroom's archivist, a museum's founder,
+  your brand character.
 - 📖 **Verifiable citations** — answers quote the exact supporting sentence and deep-link
   to it highlighted on the page (browser text fragments), not just "source: /about".
 - 🖼️ **Images as answers** — when a page's image matches the question, the answer shows it.

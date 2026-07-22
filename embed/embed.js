@@ -2,7 +2,7 @@
  * Loreo embed widget — vanilla JS, no dependencies.
  *
  * Usage on any site:
- *   <script src="https://your-host/embed.js" data-site="my-museum" async></script>
+ *   <script src="https://your-host/embed.js" data-site="my-site" async></script>
  *
  * Responsibilities (M4 — TODO(you)):
  *   - Read data-site from the script tag.
