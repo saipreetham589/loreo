@@ -54,10 +54,19 @@ Same principle as enterprise multi-tenant SaaS, in miniature.
 ## Secrets policy (day one, non-negotiable)
 
 1. Nothing secret is ever committed. `.env` is gitignored; `.env.example` documents shape.
-2. Keys entered via the admin UI are encrypted at rest with **Fernet**; the master
-   key (`LOREO_MASTER_KEY`) exists only in the environment.
-3. Fully-local mode (Ollama + local embeddings) requires zero keys.
-4. The widget never sees any key — it only talks to this server.
+2. **UI-first key management (M5):** provider keys are entered on the admin
+   "Model Providers" page, validated server-side with a test call before saving,
+   and encrypted at rest with **Fernet**. Precedence: UI-stored key > env var —
+   env support stays for Docker-secrets/CI deployers.
+3. **Exactly one bootstrap secret lives in the environment:** `LOREO_MASTER_KEY`,
+   which decrypts the stored keys. It can never live in the DB it protects.
+4. **Write-only fields:** once saved, a key is never displayed again — only a
+   fingerprint (`sk-...x4F2`) and created-date. Editing = replacing.
+5. Keys never travel toward the browser after save: `/config/{site_id}` (what the
+   widget fetches) must never contain provider config. Redact keys in all logs.
+6. Fully-local mode (Ollama + local embeddings) requires zero keys.
+7. V2 (documented, not built): pluggable external secret managers
+   (Vault, AWS/GCP Secret Manager) for enterprise deployments.
 
 ## Deliberately NOT in v1
 
